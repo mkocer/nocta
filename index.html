@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nocta.cz</title>
+<meta name="description" content="Nocta: stránky o noční obloze. Astro Nocta ukáže, kde dnes večer hledat planety, hvězdy a komety.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --nebe: #04060d;
+  --nebe-dole: #0f1a33;
+  --text: #c8d1e3;
+  --tlumeny: #7c88a3;
+  --hvezda: #e9eefb;
+  --zlata: #e0b45a;
+  --cara: #8fa0c8;
+  --kopce: #020308;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(120% 70% at 50% 100%, var(--nebe-dole) 0%, var(--nebe) 70%) fixed, var(--nebe);
+  color: var(--text);
+  font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+.pozadi, .kopce { position: fixed; left: 0; width: 100%; pointer-events: none; z-index: 0; }
+.pozadi { top: 0; height: 100%; fill: var(--hvezda); }
+.kopce { bottom: 0; height: 22vh; fill: var(--kopce); }
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  padding: max(2.5rem, env(safe-area-inset-top)) 1.5rem 2rem;
+  flex: 1;
+  text-align: center;
+}
+.vuz { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto 1.5rem; overflow: visible; }
+.vuz .cary { stroke: var(--cara); stroke-width: 0.8; opacity: 0.22; fill: none; stroke-linecap: round; }
+.vuz .smer { stroke: var(--cara); stroke-width: 0.6; opacity: 0.12; stroke-dasharray: 2 6; fill: none; }
+.vuz .hvezdy { fill: var(--hvezda); }
+.polarka circle { fill: var(--hvezda); transition: r 0.4s, opacity 0.4s; }
+.polarka .zare { fill: url(#zare); opacity: 0.35; transition: opacity 0.4s; }
+.polarka text { fill: var(--zlata); font-size: 13px; opacity: 0; transition: opacity 0.4s; }
+.polarka:hover .zare, .polarka:focus-visible .zare { opacity: 1; }
+.polarka:hover text, .polarka:focus-visible text { opacity: 0.9; }
+.polarka:focus { outline: none; }
+.polarka:focus-visible .jadro { fill: var(--zlata); }
+@media (prefers-reduced-motion: no-preference) {
+  .polarka .jadro { animation: trpyt 5s ease-in-out infinite; }
+  @keyframes trpyt { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+}
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 14vw, 5rem);
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  color: var(--hvezda);
+  line-height: 1.1;
+}
+.podtitul { margin: 0.4rem 0 0; color: var(--tlumeny); font-style: italic; }
+.karta {
+  display: block;
+  margin: 2.5rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(143, 160, 200, 0.22);
+  border-radius: 14px;
+  background: rgba(10, 16, 32, 0.6);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  transition: border-color 0.3s, background 0.3s;
+}
+.karta:hover, .karta:focus-visible { border-color: rgba(224, 180, 90, 0.6); background: rgba(16, 24, 46, 0.75); outline: none; }
+.karta strong { display: block; font-size: 1.3rem; font-weight: 400; color: var(--hvezda); letter-spacing: 0.04em; }
+.karta strong span { color: var(--zlata); }
+.karta p { margin: 0.35rem 0 0; color: var(--text); }
+.karta .adresa { margin-top: 0.8rem; color: var(--zlata); font-size: 0.95rem; }
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+  text-align: center;
+  color: #4a5470;
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<svg class="pozadi" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1257" cy="496" r="0.7" opacity="0.30"/><circle cx="581" cy="533" r="0.7" opacity="0.29"/><circle cx="810" cy="259" r="0.6" opacity="0.26"/><circle cx="194" cy="328" r="0.8" opacity="0.32"/><circle cx="1351" cy="864" r="1.2" opacity="0.55"/><circle cx="922" cy="572" r="1.1" opacity="0.50"/><circle cx="999" cy="109" r="0.6" opacity="0.25"/><circle cx="26" cy="644" r="0.6" opacity="0.25"/><circle cx="135" cy="658" r="0.6" opacity="0.25"/><circle cx="886" cy="932" r="1.4" opacity="0.64"/><circle cx="1198" cy="121" r="1.0" opacity="0.46"/><circle cx="1002" cy="750" r="1.3" opacity="0.57"/><circle cx="723" cy="21" r="0.6" opacity="0.25"/><circle cx="685" cy="676" r="0.6" opacity="0.25"/><circle cx="49" cy="871" r="0.9" opacity="0.37"/><circle cx="1257" cy="648" r="1.7" opacity="0.77"/><circle cx="738" cy="94" r="0.8" opacity="0.35"/><circle cx="1432" cy="380" r="0.6" opacity="0.26"/><circle cx="1283" cy="931" r="1.3" opacity="0.59"/><circle cx="373" cy="208" r="0.6" opacity="0.27"/><circle cx="73" cy="969" r="0.9" opacity="0.39"/><circle cx="869" cy="562" r="0.6" opacity="0.25"/><circle cx="796" cy="213" r="0.6" opacity="0.25"/><circle cx="676" cy="622" r="1.6" opacity="0.70"/><circle cx="1484" cy="230" r="0.6" opacity="0.25"/><circle cx="1317" cy="518" r="1.7" opacity="0.75"/><circle cx="474" cy="400" r="1.1" opacity="0.49"/><circle cx="252" cy="430" r="0.7" opacity="0.29"/><circle cx="728" cy="208" r="0.7" opacity="0.30"/><circle cx="1512" cy="421" r="0.6" opacity="0.25"/><circle cx="1128" cy="872" r="1.4" opacity="0.61"/><circle cx="382" cy="84" r="1.1" opacity="0.47"/><circle cx="641" cy="585" r="0.6" opacity="0.25"/><circle cx="1125" cy="278" r="1.2" opacity="0.54"/><circle cx="871" cy="353" r="0.6" opacity="0.25"/><circle cx="12" cy="207" r="0.6" opacity="0.26"/><circle cx="294" cy="624" r="0.7" opacity="0.31"/><circle cx="837" cy="342" r="0.8" opacity="0.34"/><circle cx="372" cy="894" r="0.9" opacity="0.38"/><circle cx="1522" cy="651" r="1.4" opacity="0.63"/><circle cx="1156" cy="9" r="0.6" opacity="0.25"/><circle cx="614" cy="564" r="0.6" opacity="0.25"/><circle cx="302" cy="321" r="0.6" opacity="0.25"/><circle cx="942" cy="223" r="0.6" opacity="0.25"/><circle cx="42" cy="591" r="1.1" opacity="0.49"/><circle cx="323" cy="585" r="1.1" opacity="0.46"/><circle cx="15" cy="62" r="0.6" opacity="0.25"/><circle cx="289" cy="985" r="1.6" opacity="0.70"/><circle cx="1032" cy="277" r="1.3" opacity="0.59"/><circle cx="1225" cy="772" r="0.8" opacity="0.32"/><circle cx="210" cy="860" r="0.6" opacity="0.25"/><circle cx="1530" cy="141" r="0.7" opacity="0.31"/><circle cx="203" cy="448" r="0.8" opacity="0.34"/><circle cx="604" cy="638" r="1.0" opacity="0.43"/><circle cx="70" cy="413" r="0.6" opacity="0.25"/><circle cx="340" cy="446" r="0.6" opacity="0.26"/><circle cx="1246" cy="839" r="0.7" opacity="0.28"/><circle cx="1195" cy="326" r="0.6" opacity="0.25"/><circle cx="71" cy="21" r="1.7" opacity="0.77"/><circle cx="529" cy="975" r="1.6" opacity="0.72"/><circle cx="329" cy="654" r="1.2" opacity="0.54"/><circle cx="769" cy="85" r="1.6" opacity="0.69"/><circle cx="892" cy="195" r="1.5" opacity="0.68"/><circle cx="759" cy="872" r="0.9" opacity="0.41"/><circle cx="490" cy="626" r="0.8" opacity="0.34"/><circle cx="642" cy="362" r="1.0" opacity="0.44"/><circle cx="804" cy="131" r="1.2" opacity="0.54"/><circle cx="927" cy="654" r="0.6" opacity="0.25"/><circle cx="984" cy="290" r="0.8" opacity="0.35"/><circle cx="126" cy="61" r="0.6" opacity="0.25"/><circle cx="1293" cy="373" r="0.8" opacity="0.36"/><circle cx="823" cy="342" r="0.6" opacity="0.25"/><circle cx="470" cy="679" r="0.8" opacity="0.34"/><circle cx="1420" cy="283" r="1.9" opacity="0.85"/><circle cx="1200" cy="522" r="1.3" opacity="0.58"/><circle cx="216" cy="116" r="1.4" opacity="0.62"/><circle cx="1577" cy="437" r="1.0" opacity="0.42"/><circle cx="1407" cy="637" r="0.7" opacity="0.28"/><circle cx="1382" cy="537" r="1.4" opacity="0.61"/><circle cx="1473" cy="368" r="1.7" opacity="0.75"/><circle cx="1458" cy="393" r="0.7" opacity="0.28"/><circle cx="567" cy="641" r="0.8" opacity="0.35"/><circle cx="1163" cy="256" r="1.1" opacity="0.48"/><circle cx="189" cy="174" r="1.9" opacity="0.83"/><circle cx="323" cy="755" r="1.7" opacity="0.77"/><circle cx="1442" cy="885" r="0.6" opacity="0.25"/><circle cx="842" cy="856" r="0.7" opacity="0.27"/><circle cx="253" cy="259" r="0.9" opacity="0.38"/><circle cx="1400" cy="426" r="0.6" opacity="0.26"/><circle cx="38" cy="629" r="0.9" opacity="0.39"/><circle cx="392" cy="190" r="1.0" opacity="0.42"/><circle cx="1415" cy="519" r="1.3" opacity="0.59"/><circle cx="1307" cy="611" r="0.7" opacity="0.31"/><circle cx="870" cy="829" r="1.4" opacity="0.61"/><circle cx="259" cy="613" r="1.3" opacity="0.58"/><circle cx="419" cy="367" r="0.6" opacity="0.26"/><circle cx="541" cy="221" r="0.7" opacity="0.28"/><circle cx="1320" cy="82" r="1.0" opacity="0.44"/><circle cx="1285" cy="74" r="0.6" opacity="0.25"/><circle cx="734" cy="692" r="1.4" opacity="0.60"/><circle cx="657" cy="401" r="0.8" opacity="0.35"/><circle cx="1338" cy="79" r="0.7" opacity="0.31"/><circle cx="795" cy="265" r="0.9" opacity="0.39"/><circle cx="164" cy="134" r="0.6" opacity="0.25"/><circle cx="389" cy="960" r="1.3" opacity="0.59"/><circle cx="291" cy="671" r="0.6" opacity="0.27"/><circle cx="640" cy="369" r="1.0" opacity="0.45"/><circle cx="890" cy="117" r="0.6" opacity="0.26"/><circle cx="596" cy="58" r="1.2" opacity="0.54"/><circle cx="114" cy="498" r="1.5" opacity="0.64"/><circle cx="546" cy="401" r="0.7" opacity="0.30"/><circle cx="1269" cy="205" r="1.3" opacity="0.57"/><circle cx="1512" cy="146" r="0.6" opacity="0.25"/><circle cx="891" cy="690" r="0.7" opacity="0.29"/><circle cx="1511" cy="492" r="0.7" opacity="0.31"/><circle cx="1364" cy="856" r="0.9" opacity="0.37"/><circle cx="657" cy="468" r="0.8" opacity="0.34"/><circle cx="1304" cy="186" r="0.8" opacity="0.32"/><circle cx="19" cy="551" r="0.7" opacity="0.31"/><circle cx="1080" cy="161" r="0.7" opacity="0.30"/><circle cx="21" cy="391" r="0.9" opacity="0.37"/><circle cx="288" cy="22" r="0.6" opacity="0.25"/><circle cx="287" cy="219" r="0.6" opacity="0.27"/><circle cx="1006" cy="355" r="1.6" opacity="0.69"/><circle cx="429" cy="410" r="0.6" opacity="0.25"/><circle cx="1351" cy="177" r="0.6" opacity="0.26"/><circle cx="521" cy="299" r="1.7" opacity="0.77"/><circle cx="346" cy="165" r="1.7" opacity="0.77"/><circle cx="980" cy="566" r="0.6" opacity="0.27"/><circle cx="604" cy="260" r="0.8" opacity="0.35"/><circle cx="1478" cy="182" r="1.7" opacity="0.77"/><circle cx="929" cy="447" r="0.6" opacity="0.27"/><circle cx="195" cy="35" r="1.1" opacity="0.50"/><circle cx="84" cy="713" r="0.7" opacity="0.29"/><circle cx="376" cy="56" r="1.8" opacity="0.78"/><circle cx="671" cy="726" r="1.2" opacity="0.52"/><circle cx="284" cy="388" r="0.8" opacity="0.36"/><circle cx="235" cy="69" r="0.7" opacity="0.30"/><circle cx="749" cy="103" r="0.6" opacity="0.25"/></svg>
+<svg class="kopce" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 120 C 120 90, 220 70, 340 95 S 560 60, 700 85 S 930 130, 1060 100 S 1300 50, 1420 80 S 1560 110, 1600 100 V 200 H 0 Z"/>
+</svg>
+
+<main>
+  <svg class="vuz" viewBox="0 0 420 310" role="img" aria-labelledby="vuz-nazev">
+    <title id="vuz-nazev">Velký vůz a Polárka</title>
+    <path class="smer" d="M60.6 286 L 110.8 270.6 L 378 210"/>
+    <path class="cary" d="M24 24 L58.6 81 L55.2 126 L57.2 182 L24 213.1 L60.6 286 L110.8 270.6 L57.2 182"/>
+    <g class="hvezdy">
+      <circle cx="110.8" cy="270.6" r="2.3"/>
+      <circle cx="60.6" cy="286" r="1.9"/>
+      <circle cx="24" cy="213.1" r="1.9"/>
+      <circle cx="57.2" cy="182" r="1.3"/>
+      <circle cx="55.2" cy="126" r="2.3"/>
+      <circle cx="58.6" cy="81" r="2.1"/>
+      <circle cx="24" cy="24" r="2.3"/>
+    </g>
+    <a class="polarka" href="plakat/soumraky-a-noci-2026-2027.pdf" aria-label="Polárka: plakát Soumraky a noci 2026/2027 (PDF)">
+      <defs><radialGradient id="zare"><stop offset="0" stop-color="#e9eefb" stop-opacity="0.5"/><stop offset="1" stop-color="#e9eefb" stop-opacity="0"/></radialGradient></defs>
+      <circle class="zare" cx="384" cy="208.1" r="20"/>
+      <circle class="jadro" cx="384" cy="208.1" r="2.4"/>
+      <text x="384" y="234.1" text-anchor="middle">Soumraky a noci</text>
+    </a>
+  </svg>
+
+  <h1>nocta</h1>
+  <p class="podtitul">nox, noctis – noc</p>
+
+  <a class="karta" href="https://astro.nocta.cz">
+    <strong>Astro <span>Nocta</span></strong>
+    <p>Obloha dnes večer: kde hledat planety, hvězdy, hvězdokupy a komety, jak vysoko budou a jak dlouho bude tma. V telefonu i v počítači, i bez připojení.</p>
+    <p class="adresa">astro.nocta.cz →</p>
+  </a>
+</main>
+
+<footer>© Michal Kočer</footer>
+</body>
+</html>
